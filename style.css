@@ -1,0 +1,85 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    touch-action: manipulation; /* Mobilde çift tıklama yakınlaştırmasını engeller */
+}
+
+.game-area {
+    width: 600px;
+    height: 250px;
+    background: linear-gradient(to bottom, #87CEEB, #E0F6FF); /* Gökyüzü rengi */
+    border-bottom: 10px solid #8B4513; /* Toprak katmanı */
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Kayan Bulut Animasyonu */
+.cloud {
+    width: 100px;
+    height: 40px;
+    background: white;
+    border-radius: 50px;
+    position: absolute;
+    top: 30px;
+    opacity: 0.8;
+    animation: cloudMove 10s infinite linear;
+}
+
+#character {
+    width: 55px;
+    height: 85px;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    z-index: 2;
+}
+
+#obstacle {
+    width: 60px;
+    height: 55px;
+    position: absolute;
+    bottom: 0;
+    right: -40px;
+    animation: obstacleMove 1.5s infinite linear;
+}
+
+#score-box {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    background: rgba(255,255,255,0.5);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* Animasyonlar */
+.animate {
+    animation: jump 0.5s cubic-bezier(0.1, 0.4, 0.4, 1); /* Daha gerçekçi zıplama */
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    50% { bottom: 120px; }
+    100% { bottom: 0; }
+}
+
+@keyframes obstacleMove {
+    0% { right: -40px; }
+    100% { right: 100%; }
+}
+
+@keyframes cloudMove {
+    0% { left: 100%; }
+    100% { left: -100px; }
+}
